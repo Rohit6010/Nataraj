@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import React from "react";
+import Script from "next/script";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,9 +26,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        {/* Font Awesome Kit */}
+        <Script
+          src="https://kit.fontawesome.com/877926ae48.js"
+          strategy="afterInteractive"
+          crossOrigin="anonymous"
+        />
+        {/* ...existing head tags... */}
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        {/* ...existing layout markup... */}
         {children}
       </body>
     </html>
